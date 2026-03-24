@@ -231,6 +231,24 @@ router.get("/documents", async (req, res) => {
   }
 });
 
+router.get("/documents/:id", async (req, res) => {
+  try {
+    const doc = await Document.findById(req.params.id, {
+      name: 1,
+      content: 1,
+      createdAt: 1,
+    });
+
+    if (!doc) {
+      return res.status(404).json({ error: "Document not found" });
+    }
+
+    res.json(doc);
+  } catch (error) {
+    res.status(500).json({ error: "Failed to fetch document" });
+  }
+});
+
 router.delete("/documents/all", async (req, res) => {
   try {
     await Document.deleteMany({});
